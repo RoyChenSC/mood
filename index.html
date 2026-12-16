@@ -15,6 +15,10 @@
   var ly = 'simple';
   try { ly = localStorage.getItem('mood-layout') === 'precise' ? 'precise' : 'simple'; } catch (e) {}
   document.documentElement.dataset.layout = ly;
+  // 字體大小：s 標準（預設）／l 大／xl 特大
+  var fs = 's';
+  try { fs = localStorage.getItem('mood-fontsize') || 's'; } catch (e) {}
+  document.documentElement.dataset.fs = /^(s|l|xl)$/.test(fs) ? fs : 's';
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -186,6 +190,16 @@
         <button data-l="precise">精確版</button>
       </div>
       <div class="hint" id="layoutDesc"></div>
+    </div>
+
+    <div class="list-title">字體大小</div>
+    <div class="list pad">
+      <div class="seg" id="fontSeg">
+        <button data-fs="s">標準</button>
+        <button data-fs="l">大</button>
+        <button data-fs="xl">特大</button>
+      </div>
+      <div class="hint">只影響這支手機，選了馬上套用</div>
     </div>
 
     <div class="list-title">主題風格</div>

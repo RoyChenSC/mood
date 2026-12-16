@@ -689,8 +689,25 @@ $('#layoutSeg').addEventListener('click', (ev) => {
   toast(`已切換為「${b.textContent}」，資料兩種版面共用`);
 });
 
+/* ----- 字體大小（每支手機各自記住） ----- */
+const FS_KEY = 'mood-fontsize';
+function renderFontSize() {
+  const cur = document.documentElement.dataset.fs || 's';
+  $$('#fontSeg button').forEach((b) => b.classList.toggle('on', b.dataset.fs === cur));
+}
+$('#fontSeg').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button');
+  if (!b || b.dataset.fs === document.documentElement.dataset.fs) return;
+  document.documentElement.dataset.fs = b.dataset.fs;
+  try { localStorage.setItem(FS_KEY, b.dataset.fs); } catch (e) { /* 無法儲存時僅本次生效 */ }
+  renderFontSize();
+  autoGrow($('#note'));   // 字變大，日記框高度跟著重算
+  toast(`字體已改為「${b.textContent}」`);
+});
+
 function renderSettings() {
   renderLayout();
+  renderFontSize();
   $('#customTags').innerHTML = data.customTags.length
     ? data.customTags.map((t, i) => `<button class="chip" data-i="${i}">${esc(t)}<span class="x">✕</span></button>`).join('')
     : '<span class="note-text" style="padding:0">在「今天」頁按「＋ 自訂」即可新增標籤</span>';
@@ -702,7 +719,7 @@ function renderSettings() {
   $('#exportSub').textContent = ago < 0 ? '尚未備份過 · 存成 JSON 檔，可存到「檔案」或 iCloud'
     : `上次備份：${ago === 0 ? '今天' : `${ago} 天前`}`;
   const total = Object.keys(data.entries).length;
-  $('#statsLine').textContent = `目前共有 ${total} 筆紀錄 · 版本 1.23`;
+  $('#statsLine').textContent = `目前共有 ${total} 筆紀錄 · 版本 1.24`;
 }
 
 $('#customTags').addEventListener('click', (ev) => {
