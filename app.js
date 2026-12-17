@@ -719,7 +719,7 @@ function renderSettings() {
   $('#exportSub').textContent = ago < 0 ? '尚未備份過 · 存成 JSON 檔，可存到「檔案」或 iCloud'
     : `上次備份：${ago === 0 ? '今天' : `${ago} 天前`}`;
   const total = Object.keys(data.entries).length;
-  $('#statsLine').textContent = `目前共有 ${total} 筆紀錄 · 版本 1.24`;
+  $('#statsLine').textContent = `目前共有 ${total} 筆紀錄 · 版本 1.25`;
 }
 
 $('#customTags').addEventListener('click', (ev) => {
@@ -878,6 +878,9 @@ document.addEventListener('visibilitychange', () => {
   const tk = todayKey();
   if (tk !== lastToday) {
     if (curDate === lastToday) curDate = tk;
+    // 日曆、週表原本停在「當時的這個月／這一週」就跟著跳到現在；使用者自己翻到別的月份／週則不動
+    if (calMonth.getTime() === startOfMonth(parseKey(lastToday)).getTime()) calMonth = startOfMonth(new Date());
+    if (weekStart === mondayOf(lastToday)) weekStart = mondayOf(tk);
     lastToday = tk;
     renderers[currentTab]();
   }
